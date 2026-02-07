@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Radith Rasyidin - Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Source+Sans+3:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    * {
+      scroll-behavior: smooth;
+    }
+    
+    .font-heading {
+      font-family: 'Playfair Display', serif;
+    }
+    
+    .font-body {
+      font-family: 'Source Sans 3', sans-serif;
+    }
+    
+    .gradient-nature {
+      background: linear-gradient(135deg, #1a4332 0%, #2d5a4a 25%, #3d7a5f 50%, #2d5a4a 75%, #1a4332 100%);
+    }
+    
+    .gradient-mountain {
+      background: linear-gradient(180deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+    }
+    
+    .text-gradient {
+      background: linear-gradient(135deg, #a8e6cf 0%, #dcedc1 50%, #ffd3a5 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .card-nature {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(168, 230, 207, 0.2);
+    }
+    
+    .hover-lift {
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    
+    .hover-lift:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    }
+    
+    .skill-bar {
+      background: linear-gradient(90deg, #a8e6cf, #88d4ab, #69c28e);
+      border-radius: 9999px;
+      height: 8px;
+      transition: width 1s ease-out;
+    }
+    
+    .mountain-pattern {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%231a4332' fill-opacity='0.3' d='M0,224L48,213.3C96,203,192,181,288,181.3C384,181,480,203,576,218.7C672,235,768,245,864,234.7C960,224,1056,192,1152,181.3C1248,171,1344,181,1392,186.7L1440,192L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: bottom;
+      background-size: cover;
+    }
+    
+    .floating {
+      animation: floating 3s ease-in-out infinite;
+    }
+    
+    @keyframes floating {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    .fade-in {
+      animation: fadeIn 0.8s ease-out forwards;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .nav-link {
+      position: relative;
+    }
+    
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #a8e6cf, #ffd3a5);
+      transition: width 0.3s ease;
+    }
+    
+    .nav-link:hover::after {
+      width: 100%;
+    }
+    
+    .profile-ring {
+      background: linear-gradient(135deg, #a8e6cf, #88d4ab, #ffd3a5);
+      padding: 4px;
+      border-radius: 50%;
+    }
+    
+    .leaf-decoration {
+      position: absolute;
+      opacity: 0.1;
+      pointer-events: none;
+    }
+    
+    .section-divider {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #a8e6cf, #88d4ab, #a8e6cf, transparent);
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full font-body gradient-mountain text-gray-100 overflow-auto"><!-- Header / Navigation -->
+  <header id="header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+   <nav class="max-w-6xl mx-auto px-6 py-4">
+    <div class="flex items-center justify-between"><!-- Logo --> <a href="#home" class="flex items-center gap-2 group">
+      <div class="w-10 h-10 rounded-full gradient-nature flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform"><span class="text-white font-heading font-bold text-lg">R</span>
+      </div><span class="font-heading font-semibold text-xl text-gradient">Radith R</span> </a> <!-- Desktop Navigation -->
+     <div class="hidden md:flex items-center gap-8"><a href="#home" class="nav-link text-gray-200 hover:text-white transition-colors">Home</a> <a href="#about" class="nav-link text-gray-200 hover:text-white transition-colors">About</a> <a href="#skills" class="nav-link text-gray-200 hover:text-white transition-colors">Skills</a> <a href="#portfolio" class="nav-link text-gray-200 hover:text-white transition-colors">Portfolio</a> <a href="#experience" class="nav-link text-gray-200 hover:text-white transition-colors">Experience</a> <a href="#contact" class="px-5 py-2 rounded-full gradient-nature text-white font-medium hover:shadow-lg hover:shadow-green-900/30 transition-all hover:scale-105">Contact</a>
+     </div><!-- Mobile Menu Button --> <button id="menuBtn" class="md:hidden w-10 h-10 flex flex-col items-center justify-center gap-1.5 rounded-lg hover:bg-white/10 transition-colors"> <span class="w-6 h-0.5 bg-white rounded-full transition-all" id="menuLine1"></span> <span class="w-6 h-0.5 bg-white rounded-full transition-all" id="menuLine2"></span> <span class="w-6 h-0.5 bg-white rounded-full transition-all" id="menuLine3"></span> </button>
+    </div><!-- Mobile Menu -->
+    <div id="mobileMenu" class="md:hidden hidden mt-4 pb-4 border-t border-white/10 pt-4">
+     <div class="flex flex-col gap-4"><a href="#home" class="text-gray-200 hover:text-white transition-colors py-2">Home</a> <a href="#about" class="text-gray-200 hover:text-white transition-colors py-2">About</a> <a href="#skills" class="text-gray-200 hover:text-white transition-colors py-2">Skills</a> <a href="#portfolio" class="text-gray-200 hover:text-white transition-colors py-2">Portfolio</a> <a href="#experience" class="text-gray-200 hover:text-white transition-colors py-2">Experience</a> <a href="#contact" class="text-gray-200 hover:text-white transition-colors py-2">Contact</a>
+     </div>
+    </div>
+   </nav>
+  </header><!-- Hero Section / Home -->
+  <section id="home" class="min-h-screen flex items-center justify-center relative overflow-hidden pt-20"><!-- Background Elements -->
+   <div class="absolute inset-0 overflow-hidden">
+    <svg class="leaf-decoration w-32 h-32 top-20 left-10 floating" viewbox="0 0 100 100" fill="currentColor" style="animation-delay: 0s;"><path d="M50 5 C70 25, 90 45, 75 70 C60 95, 40 95, 25 70 C10 45, 30 25, 50 5 Z" fill="#a8e6cf" />
+    </svg>
+    <svg class="leaf-decoration w-24 h-24 top-40 right-20 floating" viewbox="0 0 100 100" fill="currentColor" style="animation-delay: 0.5s;"><path d="M50 5 C70 25, 90 45, 75 70 C60 95, 40 95, 25 70 C10 45, 30 25, 50 5 Z" fill="#88d4ab" />
+    </svg>
+    <svg class="leaf-decoration w-20 h-20 bottom-40 left-20 floating" viewbox="0 0 100 100" fill="currentColor" style="animation-delay: 1s;"><path d="M50 5 C70 25, 90 45, 75 70 C60 95, 40 95, 25 70 C10 45, 30 25, 50 5 Z" fill="#ffd3a5" />
+    </svg><!-- Mountain Silhouette -->
+    <svg class="absolute bottom-0 left-0 right-0 w-full" viewbox="0 0 1440 320" preserveaspectratio="none" style="height: 200px;"><path fill="#1a4332" fill-opacity="0.4" d="M0,160L60,170.7C120,181,240,203,360,192C480,181,600,139,720,128C840,117,960,139,1080,154.7C1200,171,1320,181,1380,186.7L1440,192L1440,320L1380,320C1320,320,1200,320,1080,320C960,320,840,320,720,320C600,320,480,320,360,320C240,320,120,320,60,320L0,320Z" /> <path fill="#1a4332" fill-opacity="0.6" d="M0,224L48,213.3C96,203,192,181,288,181.3C384,181,480,203,576,218.7C672,235,768,245,864,234.7C960,224,1056,192,1152,181.3C1248,171,1344,181,1392,186.7L1440,192L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z" />
+    </svg>
+   </div>
+   <div class="max-w-6xl mx-auto px-6 relative z-10">
+    <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-20"><!-- Profile Image -->
+     <div class="fade-in" style="animation-delay: 0.2s;">
+      <div class="profile-ring shadow-2xl shadow-green-900/30">
+       <div class="w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden"><img src="https://raw.githubusercontent.com/radithrasyidin25/Portofolios/refs/heads/main/20260201_093111.jpg" alt="Radith Rasyidin" class="w-full h-full object-cover" loading="lazy" onerror="console.error('Image failed to load:', this.src); this.style.background='linear-gradient(135deg, #1a4332, #2d5a4a)'; this.alt='Foto Profil'; this.parentElement.innerHTML='<div class=\'w-full h-full flex items-center justify-center bg-gradient-to-br from-green-800 to-green-600\'><span class=\'text-6xl font-heading font-bold text-white\'>RR</span></div>';">
+       </div>
+      </div>
+     </div><!-- Hero Content -->
+     <div class="text-center lg:text-left">
+      <div class="fade-in" style="animation-delay: 0.4s;">
+       <p class="text-green-300 font-medium mb-2 tracking-wider uppercase text-sm">Welcome to my portfolio</p>
+       <h1 id="heroTitle" class="font-heading text-4xl md:text-5xl lg:text-6xl font-bold mb-4"><span class="text-white">Halo, Saya</span> <br><span class="text-gradient">Radith Rasyidin</span></h1>
+      </div>
+      <div class="fade-in" style="animation-delay: 0.6s;">
+       <p id="heroTagline" class="text-xl md:text-2xl text-gray-300 mb-4 font-light">Pecinta Alam &amp; Pengembang Diri</p>
+       <div class="flex flex-wrap justify-center lg:justify-start gap-3 mb-8"><span class="px-4 py-2 rounded-full card-nature text-green-200 text-sm">🎣 Bisa Mancing</span> <span class="px-4 py-2 rounded-full card-nature text-green-200 text-sm">🍳 Bisa Memasak Air</span>
+       </div>
+      </div>
+      <div class="fade-in" style="animation-delay: 0.8s;">
+       <p class="text-gray-400 max-w-lg mb-8 leading-relaxed">Saya adalah individu yang ganteng dan keren. Saya suka mencoba hal-hal baru untuk saya alami karena dengan hal tersebut saya bisa belajar dari sesuatu.</p>
+       <div class="flex flex-wrap justify-center lg:justify-start gap-4"><a href="#portfolio" class="px-8 py-3 rounded-full gradient-nature text-white font-semibold hover:shadow-xl hover:shadow-green-900/40 transition-all hover:scale-105 flex items-center gap-2"> <span>Lihat Portofolio</span>
+         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+         </svg></a> <a href="#contact" class="px-8 py-3 rounded-full border-2 border-green-400/50 text-green-300 font-semibold hover:bg-green-400/10 transition-all hover:scale-105"> Hubungi Saya </a>
+       </div>
+      </div>
+     </div>
+    </div><!-- Scroll Indicator -->
+    <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 hidden lg:block"><a href="#about" class="flex flex-col items-center gap-2 text-gray-400 hover:text-white transition-colors"> <span class="text-sm">Scroll Down</span>
+      <div class="w-6 h-10 rounded-full border-2 border-gray-400 flex justify-center pt-2">
+       <div class="w-1.5 h-3 bg-gray-400 rounded-full animate-bounce"></div>
+      </div></a>
+    </div>
+   </div>
+  </section><!-- About Section -->
+  <section id="about" class="py-24 relative">
+   <div class="max-w-6xl mx-auto px-6">
+    <div class="text-center mb-16"><span class="text-green-400 font-medium tracking-wider uppercase text-sm">Kenali Saya</span>
+     <h2 id="aboutTitle" class="font-heading text-3xl md:text-4xl font-bold text-white mt-2">Tentang Saya</h2>
+     <div class="section-divider w-24 mx-auto mt-4"></div>
+    </div>
+    <div class="grid lg:grid-cols-2 gap-12 items-center"><!-- About Image/Illustration -->
+     <div class="relative">
+      <div class="card-nature rounded-3xl p-8 hover-lift">
+       <div class="aspect-square rounded-2xl overflow-hidden bg-gradient-to-br from-green-900/50 to-teal-900/50 flex items-center justify-center">
+        <svg class="w-3/4 h-3/4 text-green-400/30" viewbox="0 0 200 200" fill="currentColor"><path d="M100 20 L140 80 L180 140 L100 180 L20 140 L60 80 Z" fill="none" stroke="currentColor" stroke-width="2" /> <circle cx="100" cy="60" r="20" fill="currentColor" opacity="0.5" /> <path d="M60 100 Q100 130 140 100" fill="none" stroke="currentColor" stroke-width="3" /> <path d="M40 150 L80 110 L100 130 L130 100 L160 140" fill="none" stroke="currentColor" stroke-width="2" /> <circle cx="50" cy="50" r="5" fill="currentColor" /> <circle cx="150" cy="50" r="5" fill="currentColor" /> <path d="M100 160 L100 180 M90 170 L110 170" stroke="currentColor" stroke-width="2" />
+        </svg>
+       </div>
+       <div class="mt-6 text-center"><span class="text-green-300 font-heading text-lg">🏔️ Pendaki Gunung</span>
+        <p class="text-gray-400 mt-2 text-sm">Menikmati keindahan alam Indonesia</p>
+       </div>
+      </div>
+     </div><!-- About Content -->
+     <div class="space-y-6">
+      <div class="card-nature rounded-2xl p-6 hover-lift">
+       <div class="flex items-start gap-4">
+        <div class="w-12 h-12 rounded-xl gradient-nature flex items-center justify-center flex-shrink-0"><span class="text-2xl">📚</span>
+        </div>
+        <div>
+         <h3 class="font-heading text-xl font-semibold text-white mb-2">Latar Belakang</h3>
+         <p class="text-gray-400 leading-relaxed">Latar belakang saya terbentuk dari berbagai pengalaman belajar dan keterlibatan dalam kegiatan yang membantu mengembangkan keterampilan, kedisiplinan, serta tanggung jawab dalam bekerja. Setiap proses yang saya jalani menjadi pembelajaran berharga untuk terus berkembang, beradaptasi, dan memberikan hasil terbaik dalam setiap kesempatan yang diberikan.</p>
+        </div>
+       </div>
+      </div>
+      <div class="card-nature rounded-2xl p-6 hover-lift">
+       <div class="flex items-start gap-4">
+        <div class="w-12 h-12 rounded-xl gradient-nature flex items-center justify-center flex-shrink-0"><span class="text-2xl">🌿</span>
+        </div>
+        <div>
+         <h3 class="font-heading text-xl font-semibold text-white mb-2">Minat</h3>
+         <p class="text-gray-400 leading-relaxed">Saya memiliki minat yang besar dalam mengembangkan kemampuan, mempelajari hal-hal baru, serta terlibat dalam pekerjaan yang menuntut kreativitas, ketelitian, dan tanggung jawab. Saya senang untuk mengeksplor alam dan senang untuk menikmati keindahan alam. Saya sering mendaki gunung untuk sekedar menikmati keindahannya.</p>
+        </div>
+       </div>
+      </div>
+      <div class="card-nature rounded-2xl p-6 hover-lift">
+       <div class="flex items-start gap-4">
+        <div class="w-12 h-12 rounded-xl gradient-nature flex items-center justify-center flex-shrink-0"><span class="text-2xl">⭐</span>
+        </div>
+        <div>
+         <h3 class="font-heading text-xl font-semibold text-white mb-2">Keunggulan Pribadi</h3>
+         <div class="flex flex-wrap gap-2 mt-3"><span class="px-3 py-1 rounded-full bg-green-900/50 text-green-300 text-sm">💬 Komunikatif</span> <span class="px-3 py-1 rounded-full bg-green-900/50 text-green-300 text-sm">🔄 Adaptif</span> <span class="px-3 py-1 rounded-full bg-green-900/50 text-green-300 text-sm">🧠 Pintar</span> <span class="px-3 py-1 rounded-full bg-green-900/50 text-green-300 text-sm">✨ Ganteng</span>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- Skills Section -->
+  <section id="skills" class="py-24 relative">
+   <div class="absolute inset-0 bg-gradient-to-b from-transparent via-green-900/10 to-transparent"></div>
+   <div class="max-w-6xl mx-auto px-6 relative z-10">
+    <div class="text-center mb-16"><span class="text-green-400 font-medium tracking-wider uppercase text-sm">Kemampuan</span>
+     <h2 class="font-heading text-3xl md:text-4xl font-bold text-white mt-2">Keahlian Saya</h2>
+     <div class="section-divider w-24 mx-auto mt-4"></div>
+    </div>
+    <div class="grid md:grid-cols-2 gap-8"><!-- Hard Skills -->
+     <div class="card-nature rounded-3xl p-8 hover-lift">
+      <div class="flex items-center gap-3 mb-6">
+       <div class="w-12 h-12 rounded-xl gradient-nature flex items-center justify-center"><span class="text-2xl">💻</span>
+       </div>
+       <h3 class="font-heading text-2xl font-semibold text-white">Hard Skills</h3>
+      </div>
+      <div class="space-y-5">
+       <div>
+        <div class="flex justify-between mb-2"><span class="text-gray-300">HTML</span> <span class="text-green-400">85%</span>
+        </div>
+        <div class="h-2 bg-gray-700 rounded-full overflow-hidden">
+         <div class="skill-bar" style="width: 85%;"></div>
+        </div>
+       </div>
+       <div>
+        <div class="flex justify-between mb-2"><span class="text-gray-300">CSS</span> <span class="text-green-400">80%</span>
+        </div>
+        <div class="h-2 bg-gray-700 rounded-full overflow-hidden">
+         <div class="skill-bar" style="width: 80%;"></div>
+        </div>
+       </div>
+       <div>
+        <div class="flex justify-between mb-2"><span class="text-gray-300">JavaScript</span> <span class="text-green-400">75%</span>
+        </div>
+        <div class="h-2 bg-gray-700 rounded-full overflow-hidden">
+         <div class="skill-bar" style="width: 75%;"></div>
+        </div>
+       </div>
+       <div>
+        <div class="flex justify-between mb-2"><span class="text-gray-300">Desain Grafis</span> <span class="text-green-400">70%</span>
+        </div>
+        <div class="h-2 bg-gray-700 rounded-full overflow-hidden">
+         <div class="skill-bar" style="width: 70%;"></div>
+        </div>
+       </div>
+      </div>
+     </div><!-- Soft Skills -->
+     <div class="card-nature rounded-3xl p-8 hover-lift">
+      <div class="flex items-center gap-3 mb-6">
+       <div class="w-12 h-12 rounded-xl gradient-nature flex items-center justify-center"><span class="text-2xl">🌟</span>
+       </div>
+       <h3 class="font-heading text-2xl font-semibold text-white">Soft Skills</h3>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+       <div class="card-nature rounded-2xl p-5 text-center hover:bg-green-900/30 transition-colors">
+        <div class="text-4xl mb-3">
+         💬
+        </div>
+        <h4 class="text-white font-medium">Komunikasi</h4>
+        <p class="text-gray-400 text-sm mt-1">Excellent</p>
+       </div>
+       <div class="card-nature rounded-2xl p-5 text-center hover:bg-green-900/30 transition-colors">
+        <div class="text-4xl mb-3">
+         🤝
+        </div>
+        <h4 class="text-white font-medium">Kerja Tim</h4>
+        <p class="text-gray-400 text-sm mt-1">Very Good</p>
+       </div>
+       <div class="card-nature rounded-2xl p-5 text-center hover:bg-green-900/30 transition-colors">
+        <div class="text-4xl mb-3">
+         💡
+        </div>
+        <h4 class="text-white font-medium">Kreativitas</h4>
+        <p class="text-gray-400 text-sm mt-1">Excellent</p>
+       </div>
+       <div class="card-nature rounded-2xl p-5 text-center hover:bg-green-900/30 transition-colors">
+        <div class="text-4xl mb-3">
+         🎯
+        </div>
+        <h4 class="text-white font-medium">Problem Solving</h4>
+        <p class="text-gray-400 text-sm mt-1">Very Good</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- Portfolio Section -->
+  <section id="portfolio" class="py-24 relative">
+   <div class="max-w-6xl mx-auto px-6">
+    <div class="text-center mb-16"><span class="text-green-400 font-medium tracking-wider uppercase text-sm">Karya Saya</span>
+     <h2 class="font-heading text-3xl md:text-4xl font-bold text-white mt-2">Portofolio</h2>
+     <div class="section-divider w-24 mx-auto mt-4"></div>
+    </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8"><!-- Project 1 -->
+     <div class="card-nature rounded-3xl overflow-hidden hover-lift group">
+      <div class="aspect-video bg-gradient-to-br from-green-800 to-teal-700 flex items-center justify-center relative overflow-hidden">
+       <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"><span class="px-4 py-2 rounded-full bg-white/20 backdrop-blur-sm text-white text-sm">Lihat Detail</span>
+       </div>
+       <svg class="w-20 h-20 text-white/50" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+       </svg>
+      </div>
+      <div class="p-6">
+       <h3 class="font-heading text-xl font-semibold text-white mb-2">Website Portofolio</h3>
+       <p class="text-gray-400 text-sm mb-4">Website portofolio personal dengan tema alam dan gunung yang responsif.</p>
+       <div class="flex flex-wrap gap-2"><span class="px-2 py-1 rounded-md bg-green-900/50 text-green-300 text-xs">HTML</span> <span class="px-2 py-1 rounded-md bg-green-900/50 text-green-300 text-xs">CSS</span> <span class="px-2 py-1 rounded-md bg-green-900/50 text-green-300 text-xs">JavaScript</span>
+       </div>
+      </div>
+     </div><!-- Project 2 -->
+     <div class="card-nature rounded-3xl overflow-hidden hover-lift group">
+      <div class="aspect-video bg-gradient-to-br from-emerald-800 to-cyan-700 flex items-center justify-center relative overflow-hidden">
+       <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"><span class="px-4 py-2 rounded-full bg-white/20 backdrop-blur-sm text-white text-sm">Lihat Detail</span>
+       </div>
+       <svg class="w-20 h-20 text-white/50" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+       </svg>
+      </div>
+      <div class="p-6">
+       <h3 class="font-heading text-xl font-semibold text-white mb-2">Desain Grafis</h3>
+       <p class="text-gray-400 text-sm mb-4">Koleksi desain poster dan banner untuk kegiatan organisasi sekolah.</p>
+       <div class="flex flex-wrap gap-2"><span class="px-2 py-1 rounded-md bg-green-900/50 text-green-300 text-xs">Canva</span> <span class="px-2 py-1 rounded-md bg-green-900/50 text-green-300 text-xs">Photoshop</span>
+       </div>
+      </div>
+     </div><!-- Project 3 -->
+     <div class="card-nature rounded-3xl overflow-hidden hover-lift group">
+      <div class="aspect-video bg-gradient-to-br from-teal-800 to-green-700 flex items-center justify-center relative overflow-hidden">
+       <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"><span class="px-4 py-2 rounded-full bg-white/20 backdrop-blur-sm text-white text-sm">Lihat Detail</span>
+       </div>
+       <svg class="w-20 h-20 text-white/50" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+       </svg>
+      </div>
+      <div class="p-6">
+       <h3 class="font-heading text-xl font-semibold text-white mb-2">Dokumentasi Organisasi</h3>
+       <p class="text-gray-400 text-sm mb-4">Dokumentasi kegiatan OSIS dan Forum OSIS Jawa Barat.</p>
+       <div class="flex flex-wrap gap-2"><span class="px-2 py-1 rounded-md bg-green-900/50 text-green-300 text-xs">Photography</span> <span class="px-2 py-1 rounded-md bg-green-900/50 text-green-300 text-xs">Editing</span>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- Experience Section -->
+  <section id="experience" class="py-24 relative">
+   <div class="absolute inset-0 bg-gradient-to-b from-transparent via-green-900/10 to-transparent"></div>
+   <div class="max-w-6xl mx-auto px-6 relative z-10">
+    <div class="text-center mb-16"><span class="text-green-400 font-medium tracking-wider uppercase text-sm">Perjalanan Saya</span>
+     <h2 class="font-heading text-3xl md:text-4xl font-bold text-white mt-2">Pengalaman Organisasi</h2>
+     <div class="section-divider w-24 mx-auto mt-4"></div>
+    </div>
+    <div class="max-w-3xl mx-auto"><!-- Timeline -->
+     <div class="relative"><!-- Timeline Line -->
+      <div class="absolute left-8 top-0 bottom-0 w-0.5 bg-gradient-to-b from-green-400 via-green-500 to-green-600"></div><!-- Experience 1 -->
+      <div class="relative pl-20 pb-12">
+       <div class="absolute left-5 w-6 h-6 rounded-full gradient-nature border-4 border-gray-900 z-10"></div>
+       <div class="card-nature rounded-2xl p-6 hover-lift">
+        <div class="flex items-start justify-between flex-wrap gap-4">
+         <div><span class="text-green-400 text-sm font-medium">2024 - Sekarang</span>
+          <h3 class="font-heading text-xl font-semibold text-white mt-1">Staff Wilayah IV</h3>
+          <p class="text-gray-400">Forum OSIS Jawa Barat</p>
+         </div><span class="px-3 py-1 rounded-full bg-green-900/50 text-green-300 text-sm">Aktif</span>
+        </div>
+        <p class="text-gray-400 mt-4 leading-relaxed">Berkontribusi dalam koordinasi kegiatan organisasi tingkat provinsi, membangun jaringan dengan berbagai sekolah di Jawa Barat, dan mengembangkan program-program inovatif untuk siswa.</p>
+       </div>
+      </div><!-- Experience 2 -->
+      <div class="relative pl-20 pb-12">
+       <div class="absolute left-5 w-6 h-6 rounded-full gradient-nature border-4 border-gray-900 z-10"></div>
+       <div class="card-nature rounded-2xl p-6 hover-lift">
+        <div class="flex items-start justify-between flex-wrap gap-4">
+         <div><span class="text-green-400 text-sm font-medium">2024 - Sekarang</span>
+          <h3 class="font-heading text-xl font-semibold text-white mt-1">Wakil Ketua OSIS</h3>
+          <p class="text-gray-400">SMAN 1 Subang</p>
+         </div><span class="px-3 py-1 rounded-full bg-green-900/50 text-green-300 text-sm">Aktif</span>
+        </div>
+        <p class="text-gray-400 mt-4 leading-relaxed">Memimpin dan mengkoordinasikan berbagai kegiatan sekolah, bekerja sama dengan tim pengurus OSIS untuk menciptakan program-program yang bermanfaat bagi siswa.</p>
+       </div>
+      </div><!-- Experience 3 -->
+      <div class="relative pl-20">
+       <div class="absolute left-5 w-6 h-6 rounded-full gradient-nature border-4 border-gray-900 z-10"></div>
+       <div class="card-nature rounded-2xl p-6 hover-lift">
+        <div class="flex items-start justify-between flex-wrap gap-4">
+         <div><span class="text-green-400 text-sm font-medium">SMP - SMA</span>
+          <h3 class="font-heading text-xl font-semibold text-white mt-1">Pengalaman Organisasi</h3>
+          <p class="text-gray-400">Berbagai Kegiatan</p>
+         </div><span class="px-3 py-1 rounded-full bg-gray-700/50 text-gray-300 text-sm">Selesai</span>
+        </div>
+        <p class="text-gray-400 mt-4 leading-relaxed">Pengalaman saya dalam berorganisasi sejak SMP hingga saat ini sudah sangat baik. Saya terus belajar untuk menjadi lebih baik lagi dalam setiap kesempatan.</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- Contact Section -->
+  <section id="contact" class="py-24 relative">
+   <div class="max-w-6xl mx-auto px-6">
+    <div class="text-center mb-16"><span class="text-green-400 font-medium tracking-wider uppercase text-sm">Mari Terhubung</span>
+     <h2 class="font-heading text-3xl md:text-4xl font-bold text-white mt-2">Hubungi Saya</h2>
+     <div class="section-divider w-24 mx-auto mt-4"></div>
+     <p class="text-gray-400 mt-4 max-w-lg mx-auto">Tertarik untuk berkolaborasi atau ingin berbincang? Jangan ragu untuk menghubungi saya melalui kontak di bawah ini.</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto"><!-- Email --> <a href="mailto:rasyidinradith@gmail.com" class="card-nature rounded-2xl p-6 text-center hover-lift group">
+      <div class="w-16 h-16 rounded-full gradient-nature flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+       <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+       </svg>
+      </div><h3 class="font-heading text-lg font-semibold text-white mb-2">Email</h3><p id="contactEmail" class="text-green-300 text-sm break-all">rasyidinradith@gmail.com</p></a> <!-- WhatsApp --> <a href="https://wa.me/6285746818905" target="_blank" rel="noopener noreferrer" class="card-nature rounded-2xl p-6 text-center hover-lift group">
+      <div class="w-16 h-16 rounded-full gradient-nature flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+       <svg class="w-8 h-8 text-white" fill="currentColor" viewbox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+       </svg>
+      </div><h3 class="font-heading text-lg font-semibold text-white mb-2">WhatsApp</h3><p class="text-green-300 text-sm">085746818905</p></a> <!-- Instagram --> <a href="https://instagram.com/rradithr_" target="_blank" rel="noopener noreferrer" class="card-nature rounded-2xl p-6 text-center hover-lift group">
+      <div class="w-16 h-16 rounded-full gradient-nature flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+       <svg class="w-8 h-8 text-white" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+       </svg>
+      </div><h3 class="font-heading text-lg font-semibold text-white mb-2">Instagram</h3><p class="text-green-300 text-sm">@rradithr_</p></a>
+    </div>
+   </div>
+  </section><!-- Footer -->
+  <footer class="py-12 border-t border-white/10">
+   <div class="max-w-6xl mx-auto px-6">
+    <div class="flex flex-col md:flex-row items-center justify-between gap-6"><!-- Logo & Copyright -->
+     <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-full gradient-nature flex items-center justify-center"><span class="text-white font-heading font-bold text-lg">R</span>
+      </div>
+      <div><span class="font-heading font-semibold text-white">Radith Rasyidin</span>
+       <p class="text-gray-400 text-sm">© 2026 - All Rights Reserved</p>
+      </div>
+     </div><!-- Social Links -->
+     <div class="flex items-center gap-4"><a href="mailto:rasyidinradith@gmail.com" class="w-10 h-10 rounded-full card-nature flex items-center justify-center hover:bg-green-900/50 transition-colors">
+       <svg class="w-5 h-5 text-green-300" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+       </svg></a> <a href="https://wa.me/6285746818905" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full card-nature flex items-center justify-center hover:bg-green-900/50 transition-colors">
+       <svg class="w-5 h-5 text-green-300" fill="currentColor" viewbox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+       </svg></a> <a href="https://instagram.com/rradithr_" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full card-nature flex items-center justify-center hover:bg-green-900/50 transition-colors">
+       <svg class="w-5 h-5 text-green-300" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+       </svg></a>
+     </div><!-- Back to Top --> <a href="#home" class="flex items-center gap-2 text-gray-400 hover:text-white transition-colors"> <span class="text-sm">Kembali ke Atas</span>
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+      </svg></a>
+    </div>
+   </div>
+  </footer>
+  <script>
+    // Default configuration
+    const defaultConfig = {
+      hero_title: 'Radith Rasyidin',
+      hero_tagline: 'Pecinta Alam & Pengembang Diri',
+      about_title: 'Tentang Saya',
+      contact_email: 'rasyidinradith@gmail.com'
+    };
+
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuLine1 = document.getElementById('menuLine1');
+    const menuLine2 = document.getElementById('menuLine2');
+    const menuLine3 = document.getElementById('menuLine3');
+    let isMenuOpen = false;
+
+    menuBtn.addEventListener('click', () => {
+      isMenuOpen = !isMenuOpen;
+      mobileMenu.classList.toggle('hidden');
+      
+      if (isMenuOpen) {
+        menuLine1.style.transform = 'rotate(45deg) translate(5px, 5px)';
+        menuLine2.style.opacity = '0';
+        menuLine3.style.transform = 'rotate(-45deg) translate(5px, -5px)';
+      } else {
+        menuLine1.style.transform = '';
+        menuLine2.style.opacity = '1';
+        menuLine3.style.transform = '';
+      }
+    });
+
+    // Close mobile menu when clicking a link
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        isMenuOpen = false;
+        menuLine1.style.transform = '';
+        menuLine2.style.opacity = '1';
+        menuLine3.style.transform = '';
+      });
+    });
+
+    // Header scroll effect
+    const header = document.getElementById('header');
+    let lastScroll = 0;
+
+    window.addEventListener('scroll', () => {
+      const currentScroll = window.pageYOffset;
+      
+      if (currentScroll > 50) {
+        header.style.background = 'rgba(15, 32, 39, 0.95)';
+        header.style.backdropFilter = 'blur(10px)';
+        header.style.boxShadow = '0 4px 30px rgba(0, 0, 0, 0.3)';
+      } else {
+        header.style.background = 'transparent';
+        header.style.backdropFilter = 'none';
+        header.style.boxShadow = 'none';
+      }
+      
+      lastScroll = currentScroll;
+    });
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          const headerOffset = 80;
+          const elementPosition = target.getBoundingClientRect().top;
+          const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+          window.scrollTo({
+            top: offsetPosition,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+
+    // Intersection Observer for fade-in animations
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, observerOptions);
+
+    // Observe all sections
+    document.querySelectorAll('section').forEach(section => {
+      section.style.opacity = '0';
+      section.style.transform = 'translateY(30px)';
+      section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+      observer.observe(section);
+    });
+
+    // Make first section visible immediately
+    document.getElementById('home').style.opacity = '1';
+    document.getElementById('home').style.transform = 'translateY(0)';
+
+    // Skill bars animation
+    const skillObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const skillBars = entry.target.querySelectorAll('.skill-bar');
+          skillBars.forEach(bar => {
+            const width = bar.style.width;
+            bar.style.width = '0';
+            setTimeout(() => {
+              bar.style.width = width;
+            }, 200);
+          });
+        }
+      });
+    }, { threshold: 0.5 });
+
+    const skillsSection = document.getElementById('skills');
+    if (skillsSection) {
+      skillObserver.observe(skillsSection);
+    }
+
+    // Element SDK initialization
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (config) => {
+          // Update hero title
+          const heroTitle = document.getElementById('heroTitle');
+          if (heroTitle) {
+            const name = config.hero_title || defaultConfig.hero_title;
+            heroTitle.innerHTML = `<span class="text-white">Halo, Saya</span><br><span class="text-gradient">${name}</span>`;
+          }
+
+          // Update hero tagline
+          const heroTagline = document.getElementById('heroTagline');
+          if (heroTagline) {
+            heroTagline.textContent = config.hero_tagline || defaultConfig.hero_tagline;
+          }
+
+          // Update about title
+          const aboutTitle = document.getElementById('aboutTitle');
+          if (aboutTitle) {
+            aboutTitle.textContent = config.about_title || defaultConfig.about_title;
+          }
+
+          // Update contact email
+          const contactEmail = document.getElementById('contactEmail');
+          if (contactEmail) {
+            contactEmail.textContent = config.contact_email || defaultConfig.contact_email;
+          }
+        },
+        mapToCapabilities: (config) => ({
+          recolorables: [],
+          borderables: [],
+          fontEditable: undefined,
+          fontSizeable: undefined
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ['hero_title', config.hero_title || defaultConfig.hero_title],
+          ['hero_tagline', config.hero_tagline || defaultConfig.hero_tagline],
+          ['about_title', config.about_title || defaultConfig.about_title],
+          ['contact_email', config.contact_email || defaultConfig.contact_email]
+        ])
+      });
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9c96dee0b15c35b2',t:'MTc3MDM0MTMwNC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
